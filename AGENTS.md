@@ -4,6 +4,13 @@ Reglas para cualquier agente (Claude Code, Codex u OpenCode). `CLAUDE.md` es un 
 archivo. La instalación está en `README.md` y el resto de la documentación en `docs/`. El skill
 `skills/sharepoint-archivar/` se enlaza en `.claude/skills/` y `.agents/skills/`. Todo corre con uv.
 
+## Enlaces simbólicos
+
+`CLAUDE.md` apunta a este archivo y cada `skills/<skill>/` se enlaza en `.claude/skills/` (Claude
+Code, OpenCode) y `.agents/skills/` (Codex), con ruta relativa. `scripts/enlaces.py` crea los que
+falten y avisa de los que sobren, estén rotos o choquen con un archivo; `--revisar` solo revisa.
+Si agregas o renombras un skill, córrelo y commitea los enlaces.
+
 ## Arquitectura
 
 `server.py` (tools, capa delgada) -> `service.py` (reglas) -> `graph.py` (HTTP a Graph).

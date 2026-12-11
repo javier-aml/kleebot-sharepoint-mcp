@@ -162,13 +162,16 @@ tool_timeout_sec = 60
 
 `skills/sharepoint-archivar/` le enseña al agente qué va en cada carpeta y el flujo planear →
 aprobar → aplicar. Está enlazado en `.claude/skills/` (Claude Code; OpenCode también lo lee) y en
-`.agents/skills/` (Codex), así que funciona al abrir el agente en este repositorio. Para usarlo
-desde cualquier carpeta, enlázalo en tu carpeta de skills de usuario:
+`.agents/skills/` (Codex), así que funciona al abrir el agente en este repositorio. Los enlaces
+van en Git; si faltan (por ejemplo, en Windows sin `core.symlinks`) o para revisarlos:
 
 ```bash
-ln -s <repo>/skills/sharepoint-archivar ~/.claude/skills/sharepoint-archivar
-ln -s <repo>/skills/sharepoint-archivar ~/.agents/skills/sharepoint-archivar
+python3 scripts/enlaces.py              # crea los que falten en el repositorio
+python3 scripts/enlaces.py --revisar    # solo revisa; código 1 si algo falta o sobra
+python3 scripts/enlaces.py --usuario    # también en ~/.claude/skills y ~/.agents/skills
 ```
+
+Con `--usuario` el skill queda disponible al abrir el agente en cualquier carpeta.
 
 Ajusta `skills/sharepoint-archivar/references/carpetas.md` a tu estructura real.
 
