@@ -1,0 +1,31 @@
+[project]
+name = "sharepoint-mcp"
+version = "0.1.0"
+description = "MCP por stdio para administrar una biblioteca de SharePoint con Microsoft Graph, respetando estructura y nomenclatura."
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp==4.1.1",
+    "httpx>=0.28,<1",
+    "azure-identity>=1.26,<2",
+    "pydantic>=2.11,<3",
+    "pyyaml>=6.0,<7",
+]
+
+[project.scripts]
+sharepoint-mcp = "sharepoint_mcp.server:main"
+sharepoint-verificar = "sharepoint_mcp.verificar:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
