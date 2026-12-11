@@ -1,6 +1,6 @@
 ---
 name: sharepoint-archivar
-description: Guarda, organiza, renombra o revisa archivos en el SharePoint de Kleebot con el MCP `sharepoint`, respetando la estructura de carpetas y la nomenclatura. Úsalo cuando el usuario pida subir, copiar, archivar, guardar, mover, renombrar, ordenar o buscar documentos en SharePoint, o revisar sus versiones.
+description: Guarda, organiza, renombra o revisa documentos de inspecciones (expedientes por cliente, minutas, normativa del SAT) en el SharePoint de Kleebot con el MCP `sharepoint`, respetando la estructura de carpetas y la nomenclatura. Úsalo cuando el usuario pida subir, copiar, archivar, guardar, mover, renombrar, ordenar o buscar documentos en SharePoint, o revisar sus versiones.
 ---
 
 Archivas documentos en SharePoint con las tools del MCP `sharepoint`. El servidor **obliga** la
@@ -22,14 +22,16 @@ elegir nombres que la cumplan. Si el MCP no está disponible, detente y dilo: no
 
 ## Pasos
 
-1. **Entender.** ¿Qué archivos, de qué cliente y proyecto, y de qué tipo? Usa
-   [references/carpetas.md](references/carpetas.md) para decidir la categoría.
+1. **Entender.** ¿Qué archivos, de qué cliente e inspección, y de qué tipo? Lee
+   [references/carpetas.md](references/carpetas.md): dice la sección (`Expediente`, `Minutas`,
+   `Normativa`), cómo armar fecha, descripción y versión, y qué no se sube (videos, duplicados).
 2. **Ubicar.** `convencion` y `explorar` sobre el cliente o proyecto. Si la carpeta no existe,
    proponla; se crea al aplicar el plan o con `crear_carpeta`.
 3. **Nombrar.** Arma cada nombre con la convención. Revisa los dudosos con `validar_nombres`.
-4. **Planear.** `planear_subida`. Si hay `invalido`, no le pidas al servidor que lo arregle: copia
-   o renombra el archivo local a una carpeta de trabajo dentro de `origenes_locales` con el nombre
-   correcto y vuelve a planear. Nunca renombres los originales de la persona sin preguntar.
+4. **Planear.** Copia los archivos con su nombre nuevo a la carpeta de trabajo que indica
+   [references/carpetas.md](references/carpetas.md) y `planear_subida` desde ahí. Si hay
+   `invalido`, no le pidas al servidor que lo arregle: corrige el nombre en la carpeta de trabajo y
+   vuelve a planear. Nunca renombres los originales de la persona.
 5. **Confirmar.** Muestra una tabla `origen -> destino` con estado. Espera aprobación.
 6. **Aplicar.** `aplicar_plan` y `estado_trabajo` hasta `completo` o `con_errores`.
 7. **Reportar.** Qué se subió (con URL), qué se omitió y qué falló con su código. Ante
