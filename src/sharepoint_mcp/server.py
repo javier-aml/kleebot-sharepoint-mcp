@@ -158,7 +158,7 @@ def build_server(
     # ------------------------------------------------------------------ escritura
 
     @mcp.tool(annotations={"title": "Aplicar plan", **ESCRITURA, "idempotentHint": False})
-    def aplicar_plan(plan_id: Id) -> dict[str, Any]:
+    async def aplicar_plan(plan_id: Id) -> dict[str, Any]:  # async: lanza una tarea en el loop
         """Ejecuta un plan de planear_subida y responde sin esperar: consulta estado_trabajo.
 
         Crea las carpetas que falten y verifica el hash de cada archivo subido. Un plan se aplica

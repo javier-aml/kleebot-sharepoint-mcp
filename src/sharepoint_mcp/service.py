@@ -451,9 +451,9 @@ class DocumentService:
                 "plan_no_aplicable",
                 "El plan tiene inválidos o conflictos con si_existe=fallar: corrige y replanea.",
             )
-        del self._planes[plan_id]  # un plan se aplica una sola vez
         trabajo = Trabajo(secrets.token_hex(8), total=len(plan.operaciones))
         trabajo.task = asyncio.create_task(self._ejecutar(plan, trabajo))
+        del self._planes[plan_id]  # un plan se aplica una sola vez, y solo si arrancó
         self._trabajos[trabajo.id] = trabajo
         return trabajo.resumen()
 

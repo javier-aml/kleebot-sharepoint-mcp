@@ -1,3 +1,4 @@
+import anyio
 import httpx
 import pytest
 from fastmcp import Client
@@ -41,3 +42,24 @@ async def test_errores_llegan_como_tool_error(server):
         assert result.is_error and "origen_no_permitido" in result.content[0].text
         conv = await client.call_tool("convencion", {})
         assert conv.structured_content["raiz"] == "Clientes"
+
+
+async def test_aplicar_plan_por_el_protocolo(server, fake, origen):
+    # FastMCP corre las tools síncronas en un hilo sin event loop: aplicar_plan crea una tarea
+    # asyncio y debe correr en el loop del servidor.
+    (origen / "2026-12-10_kickoff_v1.pdf").write_bytes(b"a" * 100)
+    async with Client(server) as client:
+        plan = await client.call_tool(
+            "planear_subida", {"origen_local": str(origen), "destino": "ACME/2026-portal/Minutas"}
+        )
+        trabajo = await client.call_tool(
+            "aplicar_plan", {"plan_id": plan.structured_content["plan_id"]}
+        )
+        trabajo_id = trabajo.structured_content["trabajo_id"]
+        for _ in range(200):
+            estado = await client.call_tool("estado_trabajo", {"trabajo_id": trabajo_id})
+            if estado.structured_content["estado"] != "en_curso":
+                break
+            await anyio.sleep(0.01)
+    assert estado.structured_content["estado"] == "completo", estado.structured_content
+    assert fake.resolve("Clientes/ACME/2026-portal/Minutas/2026-12-10_kickoff_v1.pdf")
